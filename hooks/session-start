@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# SessionStart hook: tell Claude where the vault is and when to offer a
+# capture, an activity log or a tracker update. Plain stdout becomes session
+# context, so the user never has to edit CLAUDE.md. Never fails.
+exec 2>/dev/null
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+RVC="$ROOT/scripts/rv-config"
+
+input="$(cat | tr '\n' ' ')"
+cwd="$(printf '%s' "$input" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')"
+[ -n "$cwd" ] || cwd="$PWD"
+
+if ! vault="$("$RVC" get vault_path)" || [ -z "$vault" ]; then
+  echo "research-vault: no vault is configured yet. When the user first asks to capture, log, track a project or catch up, offer to run the setup-vault skill."
+  exit 0
+fi
+if [ ! -d "$vault" ]; then
+  echo "research-vault: the configured vault $vault does not exist. Offer to run the setup-vault skill."
+  exit 0
+fi
+
+echo "research-vault: vault at $vault (config: $("$RVC" path))."
+echo
+cat "$ROOT/hooks/context/rules.md"
+
+state="$("$RVC" state-dir)" || exit 0
+marker="$state/markers/$(printf '%s' "$cwd" | cksum | awk '{print $1}').marker"
+if [ -f "$marker" ]; then
+  ended="$(sed -n 's/^ended=//p' "$marker")"
+  echo
+  echo "research-vault: the previous session in this folder ended at $ended without a capture, an activity log or a tracker update. If it did something worth keeping, offer: Capture? (L/P/I/T/D/skip)"
+  rm -f "$marker"
+fi
+exit 0

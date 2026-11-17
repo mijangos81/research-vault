@@ -1,0 +1,17 @@
+{
+  "name": "research-vault",
+  "owner": {
+    "name": "Luis Mijangos"
+  },
+  "metadata": {
+    "description": "research-vault: a plain-Markdown project tracker, activity log and knowledge capture for researchers using Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "research-vault",
+      "source": "./",
+      "description": "Plain-Markdown research vault for Claude Code: project tracker, activity log, knowledge capture and catch-up",
+      "version": "0.1.0"
+    }
+  ]
+}

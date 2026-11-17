@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# SessionEnd hook: leave a marker for this folder only if the session kept
+# nothing (no capture, no activity log, no tracker update). The next session
+# started in the same folder turns the marker into a one-line reminder.
+# Never fails and never prints: a broken hook must not get in the user's way.
+exec 2>/dev/null
+RVC="$(cd "$(dirname "$0")/.." && pwd)/scripts/rv-config"
+
+input="$(cat | tr '\n' ' ')"
+field() { printf '%s' "$input" | sed -n "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p"; }
+cwd="$(field cwd)"
+transcript="$(field transcript_path)"
+
+[ -n "$cwd" ] || exit 0
+"$RVC" get vault_path >/dev/null || exit 0
+[ -n "$transcript" ] && [ -f "$transcript" ] || exit 0
+
+state="$("$RVC" state-dir)" || exit 0
+marker="$state/markers/$(printf '%s' "$cwd" | cksum | awk '{print $1}').marker"
+
+# Edit inputs may list flags before file_path ({"replace_all":false,"file_path":…}).
+tool='"name":"(Write|Edit|MultiEdit)","input":\{("[a-z_]+":(true|false|[0-9]+),)*"file_path":"[^"]*'
+if grep -q -E \
+  -e '"name":"Skill","input":\{"skill":"[^"]*(capture-knowledge|log-activity|projects-tracker)"' \
+  -e '<command-name>/(research-vault:)?(capture-knowledge|log-activity|projects-tracker)</command-name>' \
+  -e "$tool"'/(Learnings|Problems solved|Ideas|Tips|Decisions|KNOWLEDGE|projects)\.md"' \
+  -e "$tool"'/activity/[0-9]{4}-[0-9]{2}-[0-9]{2}\.md"' \
+  "$transcript"; then
+  rm -f "$marker"
+  exit 0
+fi
+
+mkdir -p "$state/markers" || exit 0
+printf 'cwd=%s\nended=%s\n' "$cwd" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$marker"
+exit 0

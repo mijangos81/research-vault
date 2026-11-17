@@ -1,0 +1,2 @@
+{"type":"user","message":{"role":"user","content":"capture this as a learning"}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_03","name":"Skill","input":{"skill":"research-vault:capture-knowledge","args":"L rarefy before comparing"}}]}}

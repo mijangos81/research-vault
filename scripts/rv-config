@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# rv-config — read and write research-vault's config file without jq.
+#
+#   rv-config path               print the config file path
+#   rv-config get KEY            print KEY's value (exit 1 if unset or unreadable)
+#   rv-config set KEY VALUE      store KEY (exit 2 for an unknown key or unsafe value)
+#   rv-config state-dir          print (and create) the state directory
+#
+# The file is flat JSON with string values only. Values containing a double
+# quote, a backslash or a newline are refused, so a plain text parser can
+# always read the file back.
+set -u
+
+KEYS="vault_path crossref_email bib_path"
+
+config_file() { printf '%s/research-vault/config.json' "${XDG_CONFIG_HOME:-$HOME/.config}"; }
+state_dir() { printf '%s/research-vault' "${XDG_STATE_HOME:-$HOME/.local/state}"; }
+
+is_key() { case " $KEYS " in *" $1 "*) return 0 ;; esac; return 1; }
+
+# A readable file is one object: first non-space char '{', last '}'.
+valid_file() {
+  [ -f "$1" ] || return 1
+  local s
+  s="$(tr -d '[:space:]' < "$1")"
+  case "$s" in "{"*"}") return 0 ;; esac
+  return 1
+}
+
+read_key() {
+  local m
+  m="$(tr '\n' ' ' < "$1" | grep -o "\"$2\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" | head -n 1)"
+  [ -n "$m" ] || return 1
+  m="${m#*:}"
+  m="${m#"${m%%[![:space:]]*}"}"
+  m="${m#\"}"
+  m="${m%\"}"
+  printf '%s\n' "$m"
+}
+
+cmd_set() {
+  local key=$1 value=$2 file dir tmp k v first=1
+  is_key "$key" || { echo "rv-config: unknown key '$key' (allowed: $KEYS)" >&2; exit 2; }
+  case "$value" in
+    *'"'* | *'\'* | *$'\n'*) echo "rv-config: value for '$key' contains a quote, backslash or newline" >&2; exit 2 ;;
+  esac
+  file="$(config_file)"
+  dir="$(dirname "$file")"
+  mkdir -p "$dir" || exit 1
+  tmp="$(mktemp "$dir/.config.XXXXXX")" || exit 1
+  {
+    printf '{\n'
+    for k in $KEYS; do
+      if [ "$k" = "$key" ]; then
+        v="$value"
+      elif valid_file "$file"; then
+        v="$(read_key "$file" "$k")" || continue
+      else
+        continue
+      fi
+      [ "$first" -eq 1 ] || printf ',\n'
+      printf '  "%s": "%s"' "$k" "$v"
+      first=0
+    done
+    printf '\n}\n'
+  } > "$tmp"
+  mv "$tmp" "$file"
+}
+
+case "${1:-}" in
+  path) config_file; echo ;;
+  get)
+    [ $# -eq 2 ] || { echo "usage: rv-config get KEY" >&2; exit 2; }
+    f="$(config_file)"
+    valid_file "$f" || exit 1
+    read_key "$f" "$2" || exit 1
+    ;;
+  set)
+    [ $# -eq 3 ] || { echo "usage: rv-config set KEY VALUE" >&2; exit 2; }
+    cmd_set "$2" "$3"
+    ;;
+  state-dir)
+    d="$(state_dir)"
+    mkdir -p "$d" || exit 1
+    printf '%s\n' "$d"
+    ;;
+  *) echo "usage: rv-config path | get KEY | set KEY VALUE | state-dir" >&2; exit 2 ;;
+esac

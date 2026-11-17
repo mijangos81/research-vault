@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Projects Dashboard</title>
+<style>
+  :root {
+    --bg-deep: #030605;
+    --bg-card: #0A1410;
+    --bg-card-hover: #0D1A14;
+    --border-dim: #1A2E22;
+    --green-bright: #00FF41;
+    --green-mid: #00B82E;
+    --green-dim: #008F11;
+    --green-dark: #003B00;
+    --green-glow: rgba(0, 255, 65, 0.4);
+    --amber: #FFB800;
+    --amber-dim: #8C6500;
+    --red-pill: #FF073A;
+    --red-pill-dim: #8C0420;
+    --blue-real: #5A7A8C;
+    --blue-real-dim: #2E3D45;
+    --text-bright: #00FF41;
+    --text-body: #4DD66A;
+    --text-dim: #2E7A3D;
+    --text-muted: #1F4A28;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'SF Mono', 'Cascadia Code', 'JetBrains Mono', 'Courier New', monospace;
+    background: var(--bg-deep);
+    background-image:
+      radial-gradient(ellipse at top, rgba(0, 143, 17, 0.15) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg-deep) 0%, #020403 100%);
+    min-height: 100vh;
+    padding: 24px;
+    color: var(--text-body);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 2px,
+      rgba(0, 255, 65, 0.02) 2px,
+      rgba(0, 255, 65, 0.02) 3px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .container { max-width: 1400px; margin: 0 auto; position: relative; z-index: 2; }
+
+  header {
+    background: var(--bg-card);
+    border: 1px solid var(--green-dim);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.1), inset 0 0 20px rgba(0, 255, 65, 0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: relative;
+  }
+
+  header::before {
+    content: '>';
+    position: absolute;
+    left: 12px;
+    color: var(--green-bright);
+    font-weight: 700;
+    text-shadow: 0 0 8px var(--green-glow);
+    animation: blink 1.2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--green-bright);
+    text-shadow: 0 0 12px var(--green-glow), 0 0 24px rgba(0, 255, 65, 0.2);
+    letter-spacing: 1px;
+    margin-left: 20px;
+  }
+
+  h1::before { content: '['; opacity: 0.6; margin-right: 6px; }
+  h1::after { content: ']'; opacity: 0.6; margin-left: 6px; }
+
+  .header-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+  .btn {
+    padding: 10px 18px;
+    border: 1px solid;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .btn-primary {
+    background: var(--green-dark);
+    color: var(--green-bright);
+    border-color: var(--green-bright);
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.2), inset 0 0 8px rgba(0, 255, 65, 0.1);
+    text-shadow: 0 0 6px var(--green-glow);
+  }
+  .btn-primary:hover {
+    background: var(--green-bright);
+    color: var(--bg-deep);
+    box-shadow: 0 0 24px var(--green-glow);
+    text-shadow: none;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--green-mid);
+    border-color: var(--green-dim);
+  }
+  .btn-secondary:hover {
+    color: var(--green-bright);
+    border-color: var(--green-bright);
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.15);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 4px;
+    padding: 20px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(0, 255, 65, 0.15);
+  }
+
+  .stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .stat-active { --accent: var(--green-bright); --accent-glow: var(--green-glow); }
+  .stat-paused { --accent: var(--amber); --accent-glow: rgba(255, 184, 0, 0.4); }
+  .stat-blocked { --accent: var(--red-pill); --accent-glow: rgba(255, 7, 58, 0.4); }
+  .stat-done { --accent: var(--blue-real); --accent-glow: rgba(90, 122, 140, 0.4); }
+
+  /* Quick tasks panel */
+  .quick-tasks {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .quick-tasks::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green-bright);
+    box-shadow: 0 0 12px var(--green-glow);
+  }
+  .quick-tasks-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .quick-tasks-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-bright);
+    text-shadow: 0 0 6px var(--green-glow);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .quick-tasks-title::before { content: '$ '; opacity: 0.7; }
+  .quick-tasks-count {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+  }
+  .task-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 4px 16px;
+  }
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-body);
+    padding: 5px 0;
+    line-height: 1.4;
+  }
+  .task-checkbox {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--green-dim);
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--green-bright);
+    margin-top: 2px;
+    line-height: 1;
+  }
+  .task.done .task-checkbox {
+    background: var(--green-dark);
+    border-color: var(--green-bright);
+    box-shadow: 0 0 4px rgba(0, 255, 65, 0.3);
+  }
+  .task.done .task-checkbox::before {
+    content: '✓';
+    text-shadow: 0 0 4px var(--green-glow);
+  }
+  .task.done .task-text {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--text-dim);
+  }
+  .task-divider {
+    grid-column: 1 / -1;
+    border-top: 1px dashed var(--border-dim);
+    margin: 6px 0 2px;
+    font-size: 10px;
+    color: var(--text-muted);
+    padding-top: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .filters {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-dim);
+    margin-right: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .filter-label::before { content: '$ '; color: var(--green-mid); }
+
+  .chip {
+    padding: 5px 12px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-dim);
+    background: transparent;
+    color: var(--text-dim);
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+    font-family: inherit;
+  }
+  .chip:hover { color: var(--green-bright); border-color: var(--green-mid); }
+  .chip.active {
+    background: var(--green-dark);
+    color: var(--green-bright);
+    border-color: var(--green-bright);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+    text-shadow: 0 0 6px var(--green-glow);
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-dim);
+    border-radius: 4px;
+    padding: 22px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--priority-color);
+    box-shadow: 0 0 12px var(--priority-color);
+  }
+  .project-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--priority-color);
+    box-shadow: 0 0 24px rgba(0, 255, 65, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .project-card.priority-P1 { --priority-color: var(--red-pill); }
+  .project-card.priority-P2 { --priority-color: var(--amber); }
+  .project-card.priority-P3 { --priority-color: var(--blue-real); }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .project-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--green-bright);
+    text-shadow: 0 0 6px rgba(0, 255, 65, 0.3);
+  }
+  .project-title::before { content: '// '; color: var(--text-dim); font-weight: 400; }
+
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+
+  .badge {
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid;
+  }
+
+  .badge-status-Active {
+    background: rgba(0, 255, 65, 0.08);
+    color: var(--green-bright);
+    border-color: var(--green-dim);
+    text-shadow: 0 0 4px var(--green-glow);
+  }
+  .badge-status-Paused {
+    background: rgba(255, 184, 0, 0.08);
+    color: var(--amber);
+    border-color: var(--amber-dim);
+  }
+  .badge-status-Blocked {
+    background: rgba(255, 7, 58, 0.1);
+    color: var(--red-pill);
+    border-color: var(--red-pill-dim);
+    text-shadow: 0 0 4px rgba(255, 7, 58, 0.4);
+  }
+  .badge-status-Done {
+    background: rgba(90, 122, 140, 0.1);
+    color: var(--blue-real);
+    border-color: var(--blue-real-dim);
+  }
+
+  .badge-P1 { background: rgba(255, 7, 58, 0.1); color: var(--red-pill); border-color: var(--red-pill-dim); }
+  .badge-P2 { background: rgba(255, 184, 0, 0.1); color: var(--amber); border-color: var(--amber-dim); }
+  .badge-P3 { background: rgba(90, 122, 140, 0.1); color: var(--blue-real); border-color: var(--blue-real-dim); }
+
+  .badge-deadline { background: transparent; color: var(--text-dim); border-color: var(--border-dim); }
+  .badge-deadline.soon { background: rgba(255, 184, 0, 0.08); color: var(--amber); border-color: var(--amber-dim); }
+  .badge-deadline.urgent {
+    background: rgba(255, 184, 0, 0.12);
+    color: var(--amber);
+    border-color: var(--amber);
+    text-shadow: 0 0 4px rgba(255, 184, 0, 0.4);
+  }
+  .badge-deadline.overdue {
+    background: var(--red-pill);
+    color: var(--bg-deep);
+    border-color: var(--red-pill);
+    box-shadow: 0 0 10px rgba(255, 7, 58, 0.5);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 7, 58, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(255, 7, 58, 0.8); }
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+  .tag {
+    font-size: 10px;
+    color: var(--text-dim);
+    background: rgba(0, 255, 65, 0.04);
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid var(--border-dim);
+    letter-spacing: 0.3px;
+  }
+  .tag::before { content: '#'; opacity: 0.6; }
+
+  .progress { margin-bottom: 14px; }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .progress-pct {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--progress-color, var(--green-bright));
+    text-shadow: 0 0 4px var(--progress-color, var(--green-glow));
+    letter-spacing: 0.5px;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--bg-deep);
+    border: 1px solid var(--border-dim);
+    border-radius: 1px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--progress-color, var(--green-bright));
+    box-shadow: 0 0 8px var(--progress-color, var(--green-glow));
+    transition: width 0.4s ease;
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15));
+  }
+
+  .field { margin-bottom: 12px; }
+  .field-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .field-label::before { content: '> '; color: var(--green-mid); }
+  .field-value { font-size: 13px; line-height: 1.5; color: var(--text-body); }
+  .field-objective { color: var(--text-dim); font-style: italic; }
+  .field-next {
+    background: rgba(0, 255, 65, 0.06);
+    padding: 10px 12px;
+    border-radius: 2px;
+    border-left: 2px solid var(--green-bright);
+    color: var(--green-bright);
+    font-weight: 500;
+    text-shadow: 0 0 4px rgba(0, 255, 65, 0.2);
+    box-shadow: inset 0 0 12px rgba(0, 255, 65, 0.04);
+  }
+
+  .stakeholders { display: flex; flex-wrap: wrap; gap: 5px; }
+  .person {
+    font-size: 12px;
+    color: var(--text-body);
+    background: rgba(0, 255, 65, 0.05);
+    padding: 3px 9px;
+    border-radius: 2px;
+    border: 1px solid var(--border-dim);
+    text-decoration: none;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .person::before {
+    content: '@';
+    color: var(--green-mid);
+    font-weight: 700;
+  }
+  .person:hover {
+    color: var(--green-bright);
+    border-color: var(--green-bright);
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 8px rgba(0, 255, 65, 0.2);
+  }
+  .person.no-email { cursor: default; }
+  .person.no-email:hover { color: var(--text-body); border-color: var(--border-dim); background: rgba(0, 255, 65, 0.05); box-shadow: none; }
+
+  .links { display: flex; flex-direction: column; gap: 4px; }
+  .link {
+    font-size: 12px;
+    color: var(--green-mid);
+    text-decoration: none;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    word-break: break-all;
+  }
+  .link::before { content: '↗'; color: var(--text-dim); flex-shrink: 0; }
+  .link:hover {
+    color: var(--green-bright);
+    text-shadow: 0 0 4px var(--green-glow);
+  }
+
+  .notes {
+    font-size: 12px;
+    color: var(--text-dim);
+    border-top: 1px dashed var(--border-dim);
+    padding-top: 12px;
+    margin-top: 12px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+  .notes::before { content: '/* '; color: var(--text-muted); }
+  .notes::after { content: ' */'; color: var(--text-muted); }
+
+  .empty {
+    background: var(--bg-card);
+    border: 1px dashed var(--green-dim);
+    border-radius: 4px;
+    padding: 60px 30px;
+    text-align: center;
+    grid-column: 1 / -1;
+  }
+  .empty h2 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: var(--green-bright);
+    text-shadow: 0 0 8px var(--green-glow);
+    letter-spacing: 1px;
+  }
+  .empty p { color: var(--text-dim); margin-bottom: 20px; font-size: 13px; }
+  .empty code {
+    background: var(--green-dark);
+    padding: 2px 6px;
+    border-radius: 2px;
+    color: var(--green-bright);
+    border: 1px solid var(--green-dim);
+  }
+
+  ::selection { background: var(--green-bright); color: var(--bg-deep); }
+
+  .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--green-mid);
+    padding: 5px 10px;
+    border: 1px solid var(--green-dim);
+    border-radius: 2px;
+    background: rgba(0, 255, 65, 0.04);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-bright);
+    box-shadow: 0 0 6px var(--green-glow);
+    animation: dot-pulse 2s infinite;
+  }
+  @keyframes dot-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .font-size-ctrl { display: flex; gap: 4px; }
+  .font-size-ctrl .btn { padding: 10px 12px; min-width: 0; }
+
+  @media (max-width: 640px) {
+    body { padding: 14px; }
+    .projects { grid-template-columns: 1fr; }
+    h1 { font-size: 18px; }
+    .task-list { grid-template-columns: 1fr; }
+  }
+.backlinks { margin-top: 12px; border-top: 1px solid var(--border, #2a2a2a); padding-top: 10px; }
+.backlinks-summary { cursor: pointer; font-size: 13px; color: var(--green-bright, #81c44c); display: flex; align-items: center; gap: 8px; list-style: none; }
+.backlinks-summary::-webkit-details-marker { display: none; }
+.backlinks-summary .chev { transition: transform 0.15s; }
+.backlinks[open] .backlinks-summary .chev { transform: rotate(90deg); }
+.backlinks-counts { color: var(--muted, #888); font-size: 12px; }
+.backlinks-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.backlinks-item { font-size: 12px; color: var(--muted, #aaa); padding: 2px 0; display: flex; gap: 8px; }
+.backlinks-item .bl-date { color: var(--green-bright, #81c44c); white-space: nowrap; }
+.backlinks-item .bl-type { opacity: 0.7; white-space: nowrap; }
+.backlinks-empty { font-size: 12px; color: var(--muted, #666); margin-top: 12px; opacity: 0.6; }
+.unlinked { margin: 24px 0; padding: 14px 16px; border: 1px dashed var(--red-pill, #c4534c); border-radius: 8px; }
+.unlinked h3 { margin: 0 0 8px; font-size: 13px; color: var(--red-pill, #c4534c); }
+.unlinked-item { font-size: 12px; color: var(--muted, #aaa); padding: 2px 0; }
+.unlinked-item code { color: var(--amber, #d8a657); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>PROJECTS_DASHBOARD</h1>
+    <span id="clock" style="font-size:28px; color:var(--green-bright); letter-spacing:2px; text-shadow: 0 0 12px var(--green-glow), 0 0 24px rgba(0,255,65,0.3); font-weight:700;"></span>
+    <div class="header-actions">
+      <span class="status-indicator" id="status" style="display:none;"></span>
+      <button class="btn btn-primary" id="refresh-btn" style="display:none;">↻ refresh</button>
+      <div class="font-size-ctrl">
+        <button class="btn btn-secondary" id="font-down">A−</button>
+        <button class="btn btn-secondary" id="font-up">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="quick-tasks" id="quick-tasks" style="display:none;"></div>
+
+  <div class="filters" id="filters" style="display:none;">
+    <span class="filter-label">status</span>
+    <span class="chip active" data-filter="status" data-value="all">all</span>
+    <span class="chip" data-filter="status" data-value="Active">active</span>
+    <span class="chip" data-filter="status" data-value="Paused">paused</span>
+    <span class="chip" data-filter="status" data-value="Blocked">blocked</span>
+    <span class="chip" data-filter="status" data-value="Done">done</span>
+    <span style="width: 1px; height: 24px; background: var(--border-dim); margin: 0 6px;"></span>
+    <span class="filter-label">priority</span>
+    <span class="chip active" data-filter="priority" data-value="all">all</span>
+    <span class="chip" data-filter="priority" data-value="P1">P1</span>
+    <span class="chip" data-filter="priority" data-value="P2">P2</span>
+    <span class="chip" data-filter="priority" data-value="P3">P3</span>
+  </div>
+
+  <div class="projects" id="projects">
+    <div class="empty">
+      <h2>// no projects loaded</h2>
+      <p>start the dashboard via <code>start-dashboard.sh</code> to auto-load <code>projects.md</code>.</p>
+    </div>
+  </div>
+  <div class="unlinked" id="unlinked-refs" style="display:none;"></div>
+</div>
+
+
+<script src="parser.js"></script>
+<script>
+const SAMPLE = `# Quick tasks
+
+- [ ] Email the field team about the sample labels for site 4
+- [ ] Order extraction kits before the next batch
+- [x] Submit the ethics amendment
+- [ ] Check the cluster queue limits before the next alignment run
+
+---
+
+# Projects
+
+## river-ne
+
+- **Objective:** Estimate effective population size for the upstream and downstream river populations.
+- **Status:** Active
+- **Priority:** P1
+- **Progress:** 40%
+- **Deadline:** 2026-12-15
+- **Stakeholders:** Ada Lovelace <ada@example.org>, Field Team <field@example.org>
+- **Tags:** ne-estimation, popgen, snp-filtering
+- **Where I left off:** 2026-01-05: filtered SNPs at call rate 0.95; 8,412 loci left.
+- **Next step:** Run LD-based Ne on each population and compare with the temporal estimate.
+- **Links:** https://example.org/river-ne
+- **Notes:** Keep the filtering thresholds identical across populations.
+
+---
+
+## frog-chytrid-survey
+
+- **Objective:** Map chytrid prevalence across the 12 survey ponds from the 2025 swabs.
+- **Status:** Active
+- **Priority:** P2
+- **Progress:** 20%
+- **Deadline:** —
+- **Stakeholders:** Grace Hopper <grace@example.com>
+- **Tags:** disease, qpcr, field-survey
+- **Where I left off:** 2026-01-03: qPCR plates 1–3 run; plate 2 controls failed.
+- **Next step:** Re-run plate 2 with fresh standards.
+- **Links:** https://example.com/chytrid
+- **Notes:** —
+
+---
+
+## methods-review
+
+- **Objective:** Write a short review of SNP filtering practice for the lab wiki.
+- **Status:** Paused
+- **Priority:** P3
+- **Progress:** 10%
+- **Deadline:** —
+- **Stakeholders:** —
+- **Tags:** writing, snp-filtering
+- **Where I left off:** Outline drafted.
+- **Next step:** Pick five papers to anchor each section.
+- **Links:**
+- **Notes:** —`;
+
+let projects = [];
+let quickTasks = [];
+let filters = { status: 'all', priority: 'all' };
+let autoLoadActive = false;
+let lastRefresh = null;
+let backlinksByProject = new Map();
+let orphanRefs = new Map();
+
+const HUBS = [
+  ['Learnings.md', 'Learning'],
+  ['Problems solved.md', 'Problem solved'],
+  ['Ideas.md', 'Idea'],
+  ['Tips.md', 'Tip'],
+  ['Decisions.md', 'Decision'],
+];
+
+async function fetchText(path) {
+  try {
+    const res = await fetch('./' + path, { cache: 'no-store' });
+    if (!res.ok) return null;
+    return await res.text();
+  } catch { return null; }
+}
+
+async function loadBacklinks() {
+  const records = [];
+
+  for (const [file, type] of HUBS) {
+    const t = await fetchText(encodeURI(file));
+    if (t) records.push(...parseHubText(t, type));
+  }
+
+  const indexHtml = await fetchText('activity/');
+  if (indexHtml) {
+    for (const file of parseActivityIndex(indexHtml)) {
+      const t = await fetchText('activity/' + file);
+      if (t) records.push(...parseActivityText(t, file.replace(/\.md$/, '')));
+    }
+  }
+
+  const titles = projects.map(p => p.title);
+  const { byProject, orphans } = indexBacklinks(records, titles);
+  backlinksByProject = byProject;
+  orphanRefs = orphans;
+  render();
+}
+
+function renderStats() {
+  const el = document.getElementById('stats');
+  if (!projects.length) { el.innerHTML = ''; return; }
+  const counts = { Active: 0, Paused: 0, Blocked: 0, Done: 0 };
+  projects.forEach(p => { if (counts[p.status] !== undefined) counts[p.status]++; });
+  el.innerHTML = `
+    <div class="stat-card stat-active"><div class="stat-value">${counts.Active}</div><div class="stat-label">active</div></div>
+    <div class="stat-card stat-paused"><div class="stat-value">${counts.Paused}</div><div class="stat-label">paused</div></div>
+    <div class="stat-card stat-blocked"><div class="stat-value">${counts.Blocked}</div><div class="stat-label">blocked</div></div>
+    <div class="stat-card stat-done"><div class="stat-value">${counts.Done}</div><div class="stat-label">done</div></div>
+  `;
+}
+
+function renderQuickTasks() {
+  const el = document.getElementById('quick-tasks');
+  if (!quickTasks.length) {
+    el.style.display = 'none';
+    return;
+  }
+  el.style.display = 'block';
+  const open = quickTasks.filter(t => !t.done);
+  const done = quickTasks.filter(t => t.done);
+
+  const openHtml = open.map(t => `
+    <div class="task">
+      <span class="task-checkbox"></span>
+      <span class="task-text">${escapeHtml(t.text)}</span>
+    </div>
+  `).join('');
+
+  const dividerHtml = (open.length && done.length) ? `<div class="task-divider">// completed</div>` : '';
+
+  const doneHtml = done.map(t => `
+    <div class="task done">
+      <span class="task-checkbox"></span>
+      <span class="task-text">${escapeHtml(t.text)}</span>
+    </div>
+  `).join('');
+
+  el.innerHTML = `
+    <div class="quick-tasks-header">
+      <div class="quick-tasks-title">quick_tasks</div>
+      <div class="quick-tasks-count">${open.length} open · ${done.length} done</div>
+    </div>
+    <div class="task-list">
+      ${openHtml}
+      ${dividerHtml}
+      ${doneHtml}
+    </div>
+  `;
+}
+
+function renderProjects() {
+  const container = document.getElementById('projects');
+  const filtersEl = document.getElementById('filters');
+
+  if (!projects.length) {
+    filtersEl.style.display = 'none';
+    container.innerHTML = `
+      <div class="empty">
+        <h2>// no projects loaded</h2>
+        <p>paste your <code>projects.md</code> content, or load examples to see how it works.</p>
+        <button class="btn btn-primary" onclick="document.getElementById('sample-btn').click()">load examples</button>
+      </div>`;
+    return;
+  }
+
+  filtersEl.style.display = 'flex';
+
+  const filtered = projects.filter(p =>
+    (filters.status === 'all' || p.status === filters.status) &&
+    (filters.priority === 'all' || p.priority === filters.priority)
+  );
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty"><h2>// no matches</h2><p>try clearing the filters.</p></div>`;
+    return;
+  }
+
+  filtered.sort((a, b) => {
+    if (a.priority !== b.priority) return a.priority.localeCompare(b.priority);
+    const ad = new Date(a.deadline); const bd = new Date(b.deadline);
+    const av = isNaN(ad) ? Infinity : ad.getTime();
+    const bv = isNaN(bd) ? Infinity : bd.getTime();
+    return av - bv;
+  });
+
+  const TYPE_PLURAL = {
+    'Learning': 'learnings', 'Problem solved': 'problems', 'Idea': 'ideas',
+    'Tip': 'tips', 'Decision': 'decisions', 'activity': 'activity',
+  };
+  const backlinksPanel = (p) => {
+    const recs = backlinksByProject.get(p.title) || [];
+    if (!recs.length) return `<div class="backlinks-empty">no backlinks yet</div>`;
+    const counts = {};
+    recs.forEach(r => { counts[r.type] = (counts[r.type] || 0) + 1; });
+    const countsLine = Object.entries(counts)
+      .map(([t, n]) => `${n} ${TYPE_PLURAL[t] || t}`).join(' · ');
+    const items = recs.map(r => `
+      <li class="backlinks-item">
+        <span class="bl-date">${escapeHtml(r.date.slice(5))}</span>
+        <span class="bl-type">[${escapeHtml(r.type)}]</span>
+        <span class="bl-text">${escapeHtml(r.text)}</span>
+      </li>`).join('');
+    return `
+      <details class="backlinks">
+        <summary class="backlinks-summary">
+          <span class="chev">▸</span>
+          <span class="backlinks-counts">${escapeHtml(countsLine)}</span>
+        </summary>
+        <ul class="backlinks-list">${items}</ul>
+      </details>`;
+  };
+
+  container.innerHTML = filtered.map(p => {
+    const dl = deadlineInfo(p.deadline);
+    const progressHtml = p.progress !== null ? `
+      <div class="progress" style="--progress-color: ${progressColor(p.progress)};">
+        <div class="progress-header">
+          <span class="field-label" style="margin-bottom:0;">progress</span>
+          <span class="progress-pct">${p.progress}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${p.progress}%"></div></div>
+      </div>` : '';
+
+    const tagsHtml = p.tags.length ? `
+      <div class="tags">${p.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>` : '';
+
+    const stakeholdersHtml = p.stakeholders.length ? `
+      <div class="field">
+        <div class="field-label">stakeholders</div>
+        <div class="stakeholders">${p.stakeholders.map(s =>
+          s.email
+            ? `<a class="person" href="mailto:${escapeHtml(s.email)}" title="${escapeHtml(s.email)}">${escapeHtml(s.name)}</a>`
+            : `<span class="person no-email">${escapeHtml(s.name)}</span>`
+        ).join('')}</div>
+      </div>` : '';
+
+    const linksHtml = p.links.length ? `
+      <div class="field">
+        <div class="field-label">links</div>
+        <div class="links">${p.links.map(l =>
+          `<a class="link" href="${escapeHtml(l)}" target="_blank" rel="noopener noreferrer">${escapeHtml(shortLink(l))}</a>`
+        ).join('')}</div>
+      </div>` : '';
+
+    return `
+      <div class="project-card priority-${p.priority}">
+        <div class="project-header">
+          <div class="project-title">${escapeHtml(p.title)}</div>
+        </div>
+        <div class="badges">
+          <span class="badge badge-status-${p.status}">${escapeHtml(p.status)}</span>
+          <span class="badge badge-${p.priority}">${escapeHtml(p.priority)}</span>
+          <span class="badge badge-deadline ${dl.class}">${escapeHtml(dl.text)}</span>
+        </div>
+        ${tagsHtml}
+        ${progressHtml}
+        ${p.objective ? `<div class="field"><div class="field-label">objective</div><div class="field-value field-objective">${escapeHtml(p.objective)}</div></div>` : ''}
+        ${stakeholdersHtml}
+        ${p.left ? `<div class="field"><div class="field-label">where I left off</div><div class="field-value">${escapeHtml(p.left)}</div></div>` : ''}
+        ${p.next ? `<div class="field"><div class="field-label">next step</div><div class="field-value field-next">${escapeHtml(p.next)}</div></div>` : ''}
+        ${linksHtml}
+        ${p.notes ? `<div class="notes">${escapeHtml(p.notes)}</div>` : ''}
+        ${backlinksPanel(p)}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderOrphans() {
+  const el = document.getElementById('unlinked-refs');
+  if (!orphanRefs.size) { el.style.display = 'none'; el.innerHTML = ''; return; }
+  const items = [...orphanRefs.entries()]
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([name, recs]) => `
+      <div class="unlinked-item">
+        <code>[[${escapeHtml(name)}]]</code> — ${recs.length} ${recs.length === 1 ? 'entry' : 'entries'}
+      </div>`).join('');
+  el.innerHTML = `<h3>Unlinked references</h3>${items}`;
+  el.style.display = 'block';
+}
+
+function render() { renderStats(); renderQuickTasks(); renderProjects(); renderOrphans(); }
+
+function loadFromText(text) {
+  projects = parseMarkdown(text);
+  quickTasks = parseQuickTasks(text);
+  render();
+}
+
+async function tryFetchLoad() {
+  try {
+    const res = await fetch('./projects.md', { cache: 'no-store' });
+    if (!res.ok) return false;
+    const text = await res.text();
+    if (!text.trim()) return false;
+    loadFromText(text);
+    loadBacklinks().catch(() => {}); // async; re-renders when backlinks resolve, never disturbs the sync path
+    autoLoadActive = true;
+    lastRefresh = new Date();
+    updateStatus();
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function updateStatus() {
+  const statusEl = document.getElementById('status');
+  const refreshBtn = document.getElementById('refresh-btn');
+  if (!autoLoadActive) {
+    statusEl.style.display = 'none';
+    refreshBtn.style.display = 'none';
+    return;
+  }
+  const time = lastRefresh.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
+  statusEl.innerHTML = `<span class="status-dot"></span>connected · ${escapeHtml(time)}`;
+  statusEl.style.display = 'inline-flex';
+  refreshBtn.style.display = 'inline-block';
+}
+
+document.getElementById('refresh-btn').addEventListener('click', () => {
+  tryFetchLoad();
+});
+
+// Try auto-load on page open
+tryFetchLoad();
+
+// Auto-refresh when the tab regains focus (e.g. after editing in VS Code)
+window.addEventListener('focus', () => {
+  if (autoLoadActive) tryFetchLoad();
+});
+
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const filter = chip.dataset.filter;
+    const value = chip.dataset.value;
+    document.querySelectorAll(`.chip[data-filter="${filter}"]`).forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    filters[filter] = value;
+    renderProjects();
+  });
+});
+
+// Font size control (persisted in localStorage)
+const ZOOM_LEVELS = [0.75, 0.85, 1, 1.15, 1.3, 1.5];
+let zoomIdx = (() => {
+  const saved = localStorage.getItem('dashZoomIdx');
+  return saved !== null ? parseInt(saved) : 3;
+})();
+function applyZoom() {
+  document.body.style.zoom = ZOOM_LEVELS[zoomIdx];
+  document.getElementById('font-down').disabled = zoomIdx === 0;
+  document.getElementById('font-up').disabled = zoomIdx === ZOOM_LEVELS.length - 1;
+}
+document.getElementById('font-down').addEventListener('click', () => {
+  if (zoomIdx > 0) { zoomIdx--; localStorage.setItem('dashZoomIdx', zoomIdx); applyZoom(); }
+});
+document.getElementById('font-up').addEventListener('click', () => {
+  if (zoomIdx < ZOOM_LEVELS.length - 1) { zoomIdx++; localStorage.setItem('dashZoomIdx', zoomIdx); applyZoom(); }
+});
+applyZoom();
+
+// Clock
+function updateClock() {
+  const now = new Date();
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const h = now.getHours() % 12 || 12;
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const ampm = now.getHours() < 12 ? 'am' : 'pm';
+  document.getElementById('clock').textContent =
+    `${days[now.getDay()]} ${months[now.getMonth()]} ${now.getDate()} ${h}:${m}${ampm}`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+render();
+</script>
+</body>
+</html>

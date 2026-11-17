@@ -1,0 +1,12 @@
+{
+  "name": "research-vault",
+  "version": "0.1.0",
+  "description": "Plain-Markdown research vault for Claude Code: project tracker, activity log, knowledge capture and catch-up",
+  "author": {
+    "name": "Luis Mijangos"
+  },
+  "homepage": "https://github.com/mijangos81/research-vault",
+  "repository": "https://github.com/mijangos81/research-vault",
+  "license": "MIT",
+  "keywords": ["research", "knowledge-management", "project-tracking", "activity-log", "zotero", "quarto"]
+}
