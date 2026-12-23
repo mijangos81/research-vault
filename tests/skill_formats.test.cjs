@@ -67,9 +67,9 @@ test('projects-tracker template parses with all eleven fields', () => {
 });
 
 test('docs name every service that receives the contact email', () => {
-  for (const file of ['README.md', path.join('skills', 'zotero-import', 'SKILL.md')]) {
+  for (const file of ['README.md', 'README.es.md', path.join('skills', 'zotero-import', 'SKILL.md')]) {
     const md = fs.readFileSync(path.join(ROOT, file), 'utf8');
-    const lines = md.split('\n').filter(l => /contact email/i.test(l));
+    const lines = md.split('\n').filter(l => /contact email|correo de contacto/i.test(l));
     assert.ok(lines.length > 0, `${file} mentions the contact email`);
     for (const l of lines) {
       assert.match(l, /OpenAlex/, `${file}: ${l}`);

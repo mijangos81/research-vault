@@ -1,5 +1,7 @@
 # research-vault
 
+English | [Español](README.es.md)
+
 A Claude Code plugin that records your research progress, decisions and next steps in plain Markdown, ready for the next session.
 
 By Luis Mijangos
@@ -56,7 +58,7 @@ Then start a new session and say "set up research-vault". The setup-vault skill 
 
 ## Requirements
 
-- macOS or Linux, with bash and Git.
+- macOS (Linux untested), with bash and Git.
 - Python 3 for the dashboard and for zotero-import.
 - For zotero-import: Zotero desktop with the Better BibTeX plugin, and Zotero's local API enabled (Settings → Advanced → "Allow other applications on this computer to communicate with Zotero").
 - Optional: the GitHub CLI (`gh`) if you want start-project to create repositories.

@@ -44,8 +44,8 @@ report() { printf '%s: %s: %s\n' "$1" "$2" "$(printf '%s' "$3" | cut -c1-160)"; 
 
 name_allowed() { # name_allowed PATH LINE
   printf '%s' "$1" | grep -qE "$NAME_FILES" && return 0
-  if [ "$1" = README.md ]; then
-    case "$2" in *mijangos81/research-vault* | "By Luis Mijangos"*) return 0 ;; esac
+  if [ "$1" = README.md ] || [ "$1" = README.es.md ]; then
+    case "$2" in *mijangos81/research-vault* | "By Luis Mijangos"* | "Por Luis Mijangos"*) return 0 ;; esac
   fi
   return 1
 }
