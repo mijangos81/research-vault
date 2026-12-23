@@ -1,9 +1,11 @@
 ---
 name: catch-up
-description: Bring a new session up to date on the current project in one step, from the research-vault tracker (Where I left off, Next step), the project's recent activity log lines, its newest KNOWLEDGE.md entries and its git state. Use when the user says "get up to date", "catch up", "where was I", "where did I leave off", "what's the state of this project", or runs /catch-up. Read-only.
+description: Bring a new session up to date on the current project in one step, from the research-vault tracker (Where I left off, Next step), the project's recent activity log lines, its newest KNOWLEDGE.md entries and its git state. Use when the user says "get up to date", "catch up", "where was I", "where did I leave off", "what's the state of this project", or runs /catch-up. Read-only. Also use for the Spanish requests "ponte al día", "¿dónde me quedé?", "¿en qué estado está este proyecto?".
 ---
 
 # catch-up
+
+**Language:** if the session context says `research-vault: language: es`, or the user writes in Spanish, read `SKILL.es.md` in this folder and follow it instead of the rest of this file.
 
 Gives the user the current state of a project without them re-explaining it. All facts come from files on disk; never fill gaps from memory or guesswork.
 

@@ -1,9 +1,11 @@
 ---
 name: start-project
-description: Bootstrap a research project in the current folder for R or Python: standard folders, README, KNOWLEDGE.md, info/TODO.md, MIT LICENSE, .gitignore, Quarto report stubs (findings.qmd for results, stepBystep.qmd for methods), an entry in the research-vault tracker, a link in the vault, a first git commit, and optionally a private GitHub repository. Idempotent; never overwrites. Use when the user says "start a new project", "set up this folder as a project", "bootstrap a project" or runs /start-project. Also use when the user asks for help filling findings.qmd or stepBystep.qmd, to load the matching guide.
+description: Bootstrap a research project in the current folder for R or Python, with standard folders, README, KNOWLEDGE.md, info/TODO.md, MIT LICENSE, .gitignore, Quarto report stubs (findings.qmd for results, stepBystep.qmd for methods), an entry in the research-vault tracker, a link in the vault, a first git commit, and optionally a private GitHub repository. Idempotent; never overwrites. Use when the user says "start a new project", "set up this folder as a project", "bootstrap a project" or runs /start-project. Also use when the user asks for help filling findings.qmd or stepBystep.qmd, to load the matching guide. Also use for the Spanish requests "inicia un proyecto", "crea un proyecto en esta carpeta".
 ---
 
 # start-project
+
+**Language:** if the session context says `research-vault: language: es`, or the user writes in Spanish, read `SKILL.es.md` in this folder and follow it instead of the rest of this file.
 
 Sets up the current folder as a research project that the other research-vault skills understand. The project name is the folder name, and it becomes the project's tracker heading, the name in activity logs and hub entries, and the name catch-up looks up.
 

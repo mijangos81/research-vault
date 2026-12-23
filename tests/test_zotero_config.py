@@ -42,10 +42,10 @@ class ZoteroConfigTest(unittest.TestCase):
         self.assertEqual(self.mod.config_path(), os.path.join(self.tmp.name, "research-vault", "config.json"))
 
     def test_user_agent_with_email(self):
-        self.assertEqual(self.mod.user_agent("ada@example.org"), "research-vault-zotero-import/0.1.0 (+mailto:ada@example.org)")
+        self.assertEqual(self.mod.user_agent("ada@example.org"), "research-vault-zotero-import/0.2.0 (+mailto:ada@example.org)")
 
     def test_user_agent_without_email(self):
-        self.assertEqual(self.mod.user_agent(None), "research-vault-zotero-import/0.1.0")
+        self.assertEqual(self.mod.user_agent(None), "research-vault-zotero-import/0.2.0")
 
     def test_default_bib_from_config(self):
         self.write_config(json.dumps({"vault_path": "/v", "bib_path": "/v/refs.bib"}))

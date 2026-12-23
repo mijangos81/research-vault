@@ -64,6 +64,14 @@ test_set_rejects_unknown_key_exit2() {
   assert_eq 2 "$?" "unknown key rejected"
 }
 
+test_language_accepts_en_es_only() {
+  "$RVC" set language es
+  assert_eq es "$("$RVC" get language)" "es stored"
+  "$RVC" set language fr 2>/dev/null
+  assert_eq 2 "$?" "fr rejected"
+  assert_eq es "$("$RVC" get language)" "es kept after a rejected value"
+}
+
 test_state_dir_created() {
   local d
   d="$("$RVC" state-dir)"

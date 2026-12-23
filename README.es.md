@@ -27,7 +27,7 @@ El plugin sigue tres reglas:
 
 Tú eliges dónde guardar la carpeta de notas (el «vault») y puedes leerla o editarla con cualquier editor de texto. Obsidian es opcional, por si quieres explorar los enlaces y las etiquetas como un grafo.
 
-**Idioma:** las skills, el panel y los nombres de archivos y campos están en inglés. Puedes escribir tus notas en español, pero no traduzcas los nombres de los archivos ni de los campos, porque el panel dejaría de reconocerlos.
+**Idioma:** el plugin funciona en español y en inglés. Eliges el idioma al crear el vault y puedes cambiarlo después. En español están las skills, el panel, las plantillas, los proyectos nuevos y las ofertas de Claude. Los nombres de archivos y campos (`Learnings.md`, `Status`, `Next step`) son los mismos en ambos idiomas: no los traduzcas en tus notas, porque el panel dejaría de reconocerlos.
 
 ## Instalación
 
@@ -38,12 +38,12 @@ En Claude Code:
 /plugin install research-vault@research-vault
 ```
 
-Luego inicia una sesión nueva y escribe «set up research-vault». La skill setup-vault te pregunta dónde crear el vault (por defecto, `~/research-vault`). Al iniciar cada sesión, un hook le indica a Claude dónde está el vault y cuándo ofrecerte guardar notas. La instalación no modifica tu configuración actual de Claude Code.
+Luego inicia una sesión nueva y escribe «configura research-vault». La skill setup-vault te pregunta el idioma y dónde crear el vault (por defecto, `~/research-vault`). Al iniciar cada sesión, un hook le indica a Claude dónde está el vault y cuándo ofrecerte guardar notas. Otro hook permite que Claude lea los archivos de las skills del propio plugin sin pedirte permiso cada vez; no aprueba nada más. La instalación no modifica tu configuración actual de Claude Code.
 
 ## Un día de uso
 
-1. Abre Claude Code en la carpeta de un proyecto y escribe «get up to date». Claude resume dónde te quedaste, qué sigue y el trabajo hecho desde la última actualización de la lista de proyectos, incluidos los cambios sin commit o sin push.
-2. Trabaja como siempre. Después de un resultado que valga la pena conservar, Claude te hace una oferta de una línea: `Log + capture + update tracker? (l / c / t / all / skip)`. Las opciones son registrar la actividad (`l`), guardar conocimiento (`c`), actualizar la lista de proyectos (`t`), todo (`all`) u omitir (`skip`).
+1. Abre Claude Code en la carpeta de un proyecto y escribe «ponte al día». Claude resume dónde te quedaste, qué sigue y el trabajo hecho desde la última actualización de la lista de proyectos, incluidos los cambios sin commit o sin push.
+2. Trabaja como siempre. Después de un resultado que valga la pena conservar, Claude te hace una oferta de una línea: `¿Registrar + capturar + actualizar proyecto? (r / c / p / todo / omitir)`.
 3. Ejecuta `~/research-vault/start-dashboard.sh` para ver tus proyectos y tu actividad reciente en el panel. Si elegiste otra carpeta para el vault, ejecuta el script desde ahí.
 
 ## Skills

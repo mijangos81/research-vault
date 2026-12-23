@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Projects Dashboard</title>
+<title data-i18n="title">Projects Dashboard</title>
 <style>
   :root {
     --bg-deep: #030605;
@@ -647,11 +647,11 @@
 <body>
 <div class="container">
   <header>
-    <h1>PROJECTS_DASHBOARD</h1>
+    <h1 data-i18n="heading">PROJECTS_DASHBOARD</h1>
     <span id="clock" style="font-size:28px; color:var(--green-bright); letter-spacing:2px; text-shadow: 0 0 12px var(--green-glow), 0 0 24px rgba(0,255,65,0.3); font-weight:700;"></span>
     <div class="header-actions">
       <span class="status-indicator" id="status" style="display:none;"></span>
-      <button class="btn btn-primary" id="refresh-btn" style="display:none;">↻ refresh</button>
+      <button class="btn btn-primary" id="refresh-btn" style="display:none;" data-i18n="refresh">↻ refresh</button>
       <div class="font-size-ctrl">
         <button class="btn btn-secondary" id="font-down">A−</button>
         <button class="btn btn-secondary" id="font-up">A+</button>
@@ -664,15 +664,15 @@
   <div class="quick-tasks" id="quick-tasks" style="display:none;"></div>
 
   <div class="filters" id="filters" style="display:none;">
-    <span class="filter-label">status</span>
-    <span class="chip active" data-filter="status" data-value="all">all</span>
-    <span class="chip" data-filter="status" data-value="Active">active</span>
-    <span class="chip" data-filter="status" data-value="Paused">paused</span>
-    <span class="chip" data-filter="status" data-value="Blocked">blocked</span>
-    <span class="chip" data-filter="status" data-value="Done">done</span>
+    <span class="filter-label" data-i18n="status">status</span>
+    <span class="chip active" data-filter="status" data-value="all" data-i18n="all">all</span>
+    <span class="chip" data-filter="status" data-value="Active" data-i18n="Active">active</span>
+    <span class="chip" data-filter="status" data-value="Paused" data-i18n="Paused">paused</span>
+    <span class="chip" data-filter="status" data-value="Blocked" data-i18n="Blocked">blocked</span>
+    <span class="chip" data-filter="status" data-value="Done" data-i18n="Done">done</span>
     <span style="width: 1px; height: 24px; background: var(--border-dim); margin: 0 6px;"></span>
-    <span class="filter-label">priority</span>
-    <span class="chip active" data-filter="priority" data-value="all">all</span>
+    <span class="filter-label" data-i18n="priority">priority</span>
+    <span class="chip active" data-filter="priority" data-value="all" data-i18n="all">all</span>
     <span class="chip" data-filter="priority" data-value="P1">P1</span>
     <span class="chip" data-filter="priority" data-value="P2">P2</span>
     <span class="chip" data-filter="priority" data-value="P3">P3</span>
@@ -680,8 +680,8 @@
 
   <div class="projects" id="projects">
     <div class="empty">
-      <h2>// no projects loaded</h2>
-      <p>start the dashboard via <code>start-dashboard.sh</code> to auto-load <code>projects.md</code>.</p>
+      <h2 data-i18n="noProjects">// no projects loaded</h2>
+      <p data-i18n-html="startHint">start the dashboard via <code>start-dashboard.sh</code> to auto-load <code>projects.md</code>.</p>
     </div>
   </div>
   <div class="unlinked" id="unlinked-refs" style="display:none;"></div>
@@ -747,6 +747,58 @@ const SAMPLE = `# Quick tasks
 - **Links:**
 - **Notes:** —`;
 
+// Interface text. The language comes from <html lang>, which setup-vault sets.
+// Only what is displayed is translated: file names, field names and status
+// values in the Markdown files are the same in every language.
+const TEXT = {
+  en: {
+    title: 'Projects Dashboard', heading: 'PROJECTS_DASHBOARD', refresh: '↻ refresh',
+    status: 'status', priority: 'priority', all: 'all',
+    Active: 'active', Paused: 'paused', Blocked: 'blocked', Done: 'done',
+    badge: { Active: 'Active', Paused: 'Paused', Blocked: 'Blocked', Done: 'Done' },
+    noProjects: '// no projects loaded',
+    startHint: 'start the dashboard via <code>start-dashboard.sh</code> to auto-load <code>projects.md</code>.',
+    quickTasks: 'quick_tasks', completed: '// completed',
+    taskCount: (open, done) => `${open} open · ${done} done`,
+    noMatches: '// no matches', clearFilters: 'try clearing the filters.',
+    noBacklinks: 'no backlinks yet',
+    progress: 'progress', stakeholders: 'stakeholders', links: 'links', objective: 'objective',
+    left: 'where I left off', next: 'next step',
+    unlinked: 'Unlinked references', entries: n => n === 1 ? 'entry' : 'entries',
+    connected: 'connected', locale: 'en-AU',
+    types: { 'Learning': 'Learning', 'Problem solved': 'Problem solved', 'Idea': 'Idea', 'Tip': 'Tip', 'Decision': 'Decision', 'activity': 'activity' },
+    count: { 'Learning': ['learning', 'learnings'], 'Problem solved': ['problem', 'problems'], 'Idea': ['idea', 'ideas'], 'Tip': ['tip', 'tips'], 'Decision': ['decision', 'decisions'], 'activity': ['activity', 'activity'] },
+    days: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    date: (day, month, n) => `${day} ${month} ${n}`,
+  },
+  es: {
+    title: 'Panel de proyectos', heading: 'PANEL_DE_PROYECTOS', refresh: '↻ actualizar',
+    status: 'estado', priority: 'prioridad', all: 'todos',
+    Active: 'activos', Paused: 'en pausa', Blocked: 'bloqueados', Done: 'terminados',
+    badge: { Active: 'Activo', Paused: 'En pausa', Blocked: 'Bloqueado', Done: 'Terminado' },
+    noProjects: '// no hay proyectos cargados',
+    startHint: 'abre el panel con <code>start-dashboard.sh</code> para cargar <code>projects.md</code> automáticamente.',
+    quickTasks: 'tareas_rápidas', completed: '// completadas',
+    taskCount: (open, done) => `${open} ${open === 1 ? 'pendiente' : 'pendientes'} · ${done} ${done === 1 ? 'completada' : 'completadas'}`,
+    noMatches: '// sin resultados', clearFilters: 'prueba a quitar los filtros.',
+    noBacklinks: 'aún no hay entradas vinculadas',
+    progress: 'avance', stakeholders: 'participantes', links: 'enlaces', objective: 'objetivo',
+    left: 'dónde me quedé', next: 'próximo paso',
+    unlinked: 'Referencias sin proyecto', entries: n => n === 1 ? 'entrada' : 'entradas',
+    connected: 'conectado', locale: 'es',
+    types: { 'Learning': 'Aprendizaje', 'Problem solved': 'Problema resuelto', 'Idea': 'Idea', 'Tip': 'Consejo', 'Decision': 'Decisión', 'activity': 'actividad' },
+    count: { 'Learning': ['aprendizaje', 'aprendizajes'], 'Problem solved': ['problema', 'problemas'], 'Idea': ['idea', 'ideas'], 'Tip': ['consejo', 'consejos'], 'Decision': ['decisión', 'decisiones'], 'activity': ['actividad', 'actividades'] },
+    days: ['dom','lun','mar','mié','jue','vie','sáb'],
+    months: ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
+    date: (day, month, n) => `${day} ${n} ${month}`,
+  },
+};
+const LANG = TEXT[document.documentElement.lang] ? document.documentElement.lang : 'en';
+const T = TEXT[LANG];
+document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T[el.dataset.i18n]; });
+document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = T[el.dataset.i18nHtml]; });
+
 let projects = [];
 let quickTasks = [];
 let filters = { status: 'all', priority: 'all' };
@@ -800,10 +852,10 @@ function renderStats() {
   const counts = { Active: 0, Paused: 0, Blocked: 0, Done: 0 };
   projects.forEach(p => { if (counts[p.status] !== undefined) counts[p.status]++; });
   el.innerHTML = `
-    <div class="stat-card stat-active"><div class="stat-value">${counts.Active}</div><div class="stat-label">active</div></div>
-    <div class="stat-card stat-paused"><div class="stat-value">${counts.Paused}</div><div class="stat-label">paused</div></div>
-    <div class="stat-card stat-blocked"><div class="stat-value">${counts.Blocked}</div><div class="stat-label">blocked</div></div>
-    <div class="stat-card stat-done"><div class="stat-value">${counts.Done}</div><div class="stat-label">done</div></div>
+    <div class="stat-card stat-active"><div class="stat-value">${counts.Active}</div><div class="stat-label">${T.Active}</div></div>
+    <div class="stat-card stat-paused"><div class="stat-value">${counts.Paused}</div><div class="stat-label">${T.Paused}</div></div>
+    <div class="stat-card stat-blocked"><div class="stat-value">${counts.Blocked}</div><div class="stat-label">${T.Blocked}</div></div>
+    <div class="stat-card stat-done"><div class="stat-value">${counts.Done}</div><div class="stat-label">${T.Done}</div></div>
   `;
 }
 
@@ -824,7 +876,7 @@ function renderQuickTasks() {
     </div>
   `).join('');
 
-  const dividerHtml = (open.length && done.length) ? `<div class="task-divider">// completed</div>` : '';
+  const dividerHtml = (open.length && done.length) ? `<div class="task-divider">${T.completed}</div>` : '';
 
   const doneHtml = done.map(t => `
     <div class="task done">
@@ -835,8 +887,8 @@ function renderQuickTasks() {
 
   el.innerHTML = `
     <div class="quick-tasks-header">
-      <div class="quick-tasks-title">quick_tasks</div>
-      <div class="quick-tasks-count">${open.length} open · ${done.length} done</div>
+      <div class="quick-tasks-title">${T.quickTasks}</div>
+      <div class="quick-tasks-count">${T.taskCount(open.length, done.length)}</div>
     </div>
     <div class="task-list">
       ${openHtml}
@@ -854,9 +906,8 @@ function renderProjects() {
     filtersEl.style.display = 'none';
     container.innerHTML = `
       <div class="empty">
-        <h2>// no projects loaded</h2>
-        <p>paste your <code>projects.md</code> content, or load examples to see how it works.</p>
-        <button class="btn btn-primary" onclick="document.getElementById('sample-btn').click()">load examples</button>
+        <h2>${T.noProjects}</h2>
+        <p>${T.startHint}</p>
       </div>`;
     return;
   }
@@ -869,7 +920,7 @@ function renderProjects() {
   );
 
   if (!filtered.length) {
-    container.innerHTML = `<div class="empty"><h2>// no matches</h2><p>try clearing the filters.</p></div>`;
+    container.innerHTML = `<div class="empty"><h2>${T.noMatches}</h2><p>${T.clearFilters}</p></div>`;
     return;
   }
 
@@ -881,21 +932,17 @@ function renderProjects() {
     return av - bv;
   });
 
-  const TYPE_PLURAL = {
-    'Learning': 'learnings', 'Problem solved': 'problems', 'Idea': 'ideas',
-    'Tip': 'tips', 'Decision': 'decisions', 'activity': 'activity',
-  };
   const backlinksPanel = (p) => {
     const recs = backlinksByProject.get(p.title) || [];
-    if (!recs.length) return `<div class="backlinks-empty">no backlinks yet</div>`;
+    if (!recs.length) return `<div class="backlinks-empty">${T.noBacklinks}</div>`;
     const counts = {};
     recs.forEach(r => { counts[r.type] = (counts[r.type] || 0) + 1; });
     const countsLine = Object.entries(counts)
-      .map(([t, n]) => `${n} ${TYPE_PLURAL[t] || t}`).join(' · ');
+      .map(([t, n]) => `${n} ${T.count[t][n === 1 ? 0 : 1]}`).join(' · ');
     const items = recs.map(r => `
       <li class="backlinks-item">
         <span class="bl-date">${escapeHtml(r.date.slice(5))}</span>
-        <span class="bl-type">[${escapeHtml(r.type)}]</span>
+        <span class="bl-type">[${escapeHtml(T.types[r.type])}]</span>
         <span class="bl-text">${escapeHtml(r.text)}</span>
       </li>`).join('');
     return `
@@ -909,11 +956,11 @@ function renderProjects() {
   };
 
   container.innerHTML = filtered.map(p => {
-    const dl = deadlineInfo(p.deadline);
+    const dl = deadlineInfo(p.deadline, LANG);
     const progressHtml = p.progress !== null ? `
       <div class="progress" style="--progress-color: ${progressColor(p.progress)};">
         <div class="progress-header">
-          <span class="field-label" style="margin-bottom:0;">progress</span>
+          <span class="field-label" style="margin-bottom:0;">${T.progress}</span>
           <span class="progress-pct">${p.progress}%</span>
         </div>
         <div class="progress-track"><div class="progress-fill" style="width:${p.progress}%"></div></div>
@@ -924,7 +971,7 @@ function renderProjects() {
 
     const stakeholdersHtml = p.stakeholders.length ? `
       <div class="field">
-        <div class="field-label">stakeholders</div>
+        <div class="field-label">${T.stakeholders}</div>
         <div class="stakeholders">${p.stakeholders.map(s =>
           s.email
             ? `<a class="person" href="mailto:${escapeHtml(s.email)}" title="${escapeHtml(s.email)}">${escapeHtml(s.name)}</a>`
@@ -934,7 +981,7 @@ function renderProjects() {
 
     const linksHtml = p.links.length ? `
       <div class="field">
-        <div class="field-label">links</div>
+        <div class="field-label">${T.links}</div>
         <div class="links">${p.links.map(l =>
           `<a class="link" href="${escapeHtml(l)}" target="_blank" rel="noopener noreferrer">${escapeHtml(shortLink(l))}</a>`
         ).join('')}</div>
@@ -946,16 +993,16 @@ function renderProjects() {
           <div class="project-title">${escapeHtml(p.title)}</div>
         </div>
         <div class="badges">
-          <span class="badge badge-status-${p.status}">${escapeHtml(p.status)}</span>
+          <span class="badge badge-status-${p.status}">${escapeHtml(T.badge[p.status] || p.status)}</span>
           <span class="badge badge-${p.priority}">${escapeHtml(p.priority)}</span>
           <span class="badge badge-deadline ${dl.class}">${escapeHtml(dl.text)}</span>
         </div>
         ${tagsHtml}
         ${progressHtml}
-        ${p.objective ? `<div class="field"><div class="field-label">objective</div><div class="field-value field-objective">${escapeHtml(p.objective)}</div></div>` : ''}
+        ${p.objective ? `<div class="field"><div class="field-label">${T.objective}</div><div class="field-value field-objective">${escapeHtml(p.objective)}</div></div>` : ''}
         ${stakeholdersHtml}
-        ${p.left ? `<div class="field"><div class="field-label">where I left off</div><div class="field-value">${escapeHtml(p.left)}</div></div>` : ''}
-        ${p.next ? `<div class="field"><div class="field-label">next step</div><div class="field-value field-next">${escapeHtml(p.next)}</div></div>` : ''}
+        ${p.left ? `<div class="field"><div class="field-label">${T.left}</div><div class="field-value">${escapeHtml(p.left)}</div></div>` : ''}
+        ${p.next ? `<div class="field"><div class="field-label">${T.next}</div><div class="field-value field-next">${escapeHtml(p.next)}</div></div>` : ''}
         ${linksHtml}
         ${p.notes ? `<div class="notes">${escapeHtml(p.notes)}</div>` : ''}
         ${backlinksPanel(p)}
@@ -971,9 +1018,9 @@ function renderOrphans() {
     .sort((a, b) => b[1].length - a[1].length)
     .map(([name, recs]) => `
       <div class="unlinked-item">
-        <code>[[${escapeHtml(name)}]]</code> — ${recs.length} ${recs.length === 1 ? 'entry' : 'entries'}
+        <code>[[${escapeHtml(name)}]]</code> — ${recs.length} ${T.entries(recs.length)}
       </div>`).join('');
-  el.innerHTML = `<h3>Unlinked references</h3>${items}`;
+  el.innerHTML = `<h3>${T.unlinked}</h3>${items}`;
   el.style.display = 'block';
 }
 
@@ -1010,8 +1057,8 @@ function updateStatus() {
     refreshBtn.style.display = 'none';
     return;
   }
-  const time = lastRefresh.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
-  statusEl.innerHTML = `<span class="status-dot"></span>connected · ${escapeHtml(time)}`;
+  const time = lastRefresh.toLocaleTimeString(T.locale, { hour: 'numeric', minute: '2-digit' });
+  statusEl.innerHTML = `<span class="status-dot"></span>${T.connected} · ${escapeHtml(time)}`;
   statusEl.style.display = 'inline-flex';
   refreshBtn.style.display = 'inline-block';
 }
@@ -1062,13 +1109,11 @@ applyZoom();
 // Clock
 function updateClock() {
   const now = new Date();
-  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const h = now.getHours() % 12 || 12;
   const m = String(now.getMinutes()).padStart(2, '0');
   const ampm = now.getHours() < 12 ? 'am' : 'pm';
   document.getElementById('clock').textContent =
-    `${days[now.getDay()]} ${months[now.getMonth()]} ${now.getDate()} ${h}:${m}${ampm}`;
+    `${T.date(T.days[now.getDay()], T.months[now.getMonth()], now.getDate())} ${h}:${m}${ampm}`;
 }
 updateClock();
 setInterval(updateClock, 1000);

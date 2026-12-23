@@ -39,7 +39,7 @@ from typing import Any
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ZOTERO_BASE = "http://127.0.0.1:23119"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 
 # ---- Configuration (shared with the research-vault plugin) ---------------

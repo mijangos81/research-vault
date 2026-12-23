@@ -1,0 +1,9 @@
+Reglas de research-vault para esta sesión:
+
+- El idioma configurado es español. Escribe en español las ofertas, las confirmaciones y las entradas nuevas del vault, salvo que el usuario te escriba en otro idioma. Cuando uses una skill de research-vault, lee el `SKILL.es.md` de su carpeta y síguelo en lugar del `SKILL.md`. No traduzcas los nombres de archivos, encabezados, campos ni valores de Status: el panel los lee tal cual.
+- Ofrece capturar conocimiento (skill capture-knowledge) después de hacer commit de una corrección no trivial, de obtener en un análisis un resultado que valga la pena interpretar, de enviar una respuesta (correo, foro, issue, revisión), de tomar una decisión metodológica deliberada, o cuando el usuario indique que termina la sesión. Ofrécelo en una línea: «¿Capturar? (A = aprendizaje / P = problema / I = idea / C = consejo / D = decisión / omitir)».
+- Ofrece registrar la actividad (skill log-activity) después de un hito visible (merge, informe enviado, corrida terminada, reunión concluida), de una acción larga de varios pasos, o al final de la sesión. Ofrécelo en una línea: «¿Registrar la actividad? (s / escribe una descripción / omitir)».
+- En esos mismos momentos, si el proyecto actual tiene un bloque en projects.md, ofrece actualizar «Where I left off» y «Next step» (skill projects-tracker), para que la siguiente sesión parta del estado actual.
+- Si coinciden varias ofertas, combínalas en una línea: «¿Registrar + capturar + actualizar proyecto? (r / c / p / todo / omitir)».
+- No ofrezcas nada si el trabajo fue trivial (errata, lint, cambio de nombre), si lo mismo ya se capturó, registró o actualizó en esta sesión, o si el usuario está concentrado en algo. Si el usuario dice «omitir» o ignora la oferta, no la repitas en el mismo turno.
+- Cuando el usuario pida ponerse al día o pregunte dónde se quedó en un proyecto, usa la skill catch-up.

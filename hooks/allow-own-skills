@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# PreToolUse hook for Read: approve reading this plugin's own skill files (the
+# Spanish versions and the report guides), which sit outside the user's project
+# and would otherwise raise a permission prompt each time. Any other path gets
+# no answer, so Claude Code's normal permission rules apply. Never fails.
+exec 2>/dev/null
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+input="$(cat | tr '\n' ' ')"
+path="$(printf '%s' "$input" | sed -n 's/.*"file_path"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')"
+case "$path" in
+  *..* | *\\*) exit 0 ;;
+  "$ROOT/skills/"*.md)
+    printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow","permissionDecisionReason":"research-vault skill file"}}' ;;
+esac
+exit 0

@@ -10,6 +10,7 @@ input="$(cat | tr '\n' ' ')"
 cwd="$(printf '%s' "$input" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')"
 [ -n "$cwd" ] || cwd="$PWD"
 
+language="$("$RVC" get language)" || language=en
 if ! vault="$("$RVC" get vault_path)" || [ -z "$vault" ]; then
   echo "research-vault: no vault is configured yet. When the user first asks to capture, log, track a project or catch up, offer to run the setup-vault skill."
   exit 0
@@ -21,14 +22,21 @@ fi
 
 echo "research-vault: vault at $vault (config: $("$RVC" path))."
 echo
-cat "$ROOT/hooks/context/rules.md"
+rules="$ROOT/hooks/context/rules.md"
+if [ "$language" = es ]; then
+  echo "research-vault: language: es"
+  rules="$ROOT/hooks/context/rules.es.md"
+fi
+cat "$rules"
 
 state="$("$RVC" state-dir)" || exit 0
 marker="$state/markers/$(printf '%s' "$cwd" | cksum | awk '{print $1}').marker"
 if [ -f "$marker" ]; then
   ended="$(sed -n 's/^ended=//p' "$marker")"
   echo
-  echo "research-vault: the previous session in this folder ended at $ended without a capture, an activity log or a tracker update. If it did something worth keeping, offer: Capture? (L/P/I/T/D/skip)"
+  offer="Capture? (L/P/I/T/D/skip)"
+  [ "$language" = es ] && offer="¿Capturar? (A/P/I/C/D/omitir)"
+  echo "research-vault: the previous session in this folder ended at $ended without a capture, an activity log or a tracker update. If it did something worth keeping, offer: $offer"
   rm -f "$marker"
 fi
 exit 0

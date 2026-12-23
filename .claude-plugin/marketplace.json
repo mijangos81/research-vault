@@ -11,7 +11,7 @@
       "name": "research-vault",
       "source": "./",
       "description": "Plain-Markdown research vault for Claude Code: project tracker, activity log, knowledge capture and catch-up",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

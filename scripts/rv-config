@@ -4,6 +4,7 @@
 #   rv-config path               print the config file path
 #   rv-config get KEY            print KEY's value (exit 1 if unset or unreadable)
 #   rv-config set KEY VALUE      store KEY (exit 2 for an unknown key or unsafe value)
+#   (language accepts only en or es; unset means en)
 #   rv-config state-dir          print (and create) the state directory
 #
 # The file is flat JSON with string values only. Values containing a double
@@ -11,7 +12,7 @@
 # always read the file back.
 set -u
 
-KEYS="vault_path crossref_email bib_path"
+KEYS="vault_path crossref_email bib_path language"
 
 config_file() { printf '%s/research-vault/config.json' "${XDG_CONFIG_HOME:-$HOME/.config}"; }
 state_dir() { printf '%s/research-vault' "${XDG_STATE_HOME:-$HOME/.local/state}"; }
@@ -44,6 +45,9 @@ cmd_set() {
   case "$value" in
     *'"'* | *'\'* | *$'\n'*) echo "rv-config: value for '$key' contains a quote, backslash or newline" >&2; exit 2 ;;
   esac
+  if [ "$key" = language ]; then
+    case "$value" in en | es) ;; *) echo "rv-config: language must be en or es" >&2; exit 2 ;; esac
+  fi
   file="$(config_file)"
   dir="$(dirname "$file")"
   mkdir -p "$dir" || exit 1

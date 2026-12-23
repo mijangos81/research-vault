@@ -9,7 +9,7 @@ test_validate_passes() {
 test_plugin_json_fields() {
   local f="$RV_ROOT/.claude-plugin/plugin.json"
   assert_contains "$(cat "$f" 2>/dev/null)" '"name": "research-vault"' "plugin name"
-  assert_contains "$(cat "$f" 2>/dev/null)" '"version": "0.1.0"' "plugin version"
+  assert_contains "$(cat "$f" 2>/dev/null)" '"version": "0.2.0"' "plugin version"
 }
 
 test_marketplace_lists_plugin() {

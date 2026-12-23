@@ -6,6 +6,8 @@
 # KNOWLEDGE.md, info/TODO.md, LICENSE, .gitignore, Quarto report stubs,
 # a tracker block in the vault's projects.md, a link to KNOWLEDGE.md in the
 # vault, and a first git commit when the folder is not already a repository.
+# The text of the created files follows the language in the config (en or es);
+# file names, KNOWLEDGE.md headings and tracker fields are the same in both.
 # Never overwrites. Prints one status line per item:
 #   created|kept <path>, appended .gitignore,
 #   tracker created|kept|not-created <reason>, git initialised|kept|<problem>
@@ -37,6 +39,7 @@ case "$priority" in P1 | P2 | P3) ;; *) usage ;; esac
 [ -n "$link" ] || link="—"
 
 name="$(basename "$PWD")"
+doc_lang="$("$RVC" get language 2>/dev/null)" || doc_lang=en
 today="$(date +%Y-%m-%d)"
 year="$(date +%Y)"
 here="$(pwd -P)"
@@ -90,6 +93,60 @@ for d in articles data figures scripts input_files outputs info reports; do
   if [ -d "$d" ]; then echo "kept $d/"; else mkdir -p "$d"; echo "created $d/"; created_paths+=("$d/"); fi
 done
 
+if [ "$doc_lang" = es ]; then
+
+if [ "$lang" = r ]; then scripts_note="Scripts de R y código auxiliar."; else scripts_note="Scripts de Python y código auxiliar."; fi
+write_new README.md <<EOF
+# $name
+
+$objective
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| \`articles/\` | Artículos de referencia y PDF. |
+| \`data/\` | Datos originales (solo lectura, nunca se editan). |
+| \`figures/\` | Figuras y gráficos generados. |
+| \`scripts/\` | $scripts_note |
+| \`input_files/\` | Archivos intermedios derivados de \`data/\`. |
+| \`outputs/\` | Resultados de los análisis (tablas, resúmenes). |
+| \`info/\` | Notas del proyecto, metadatos y lista de tareas. |
+| \`reports/\` | Informes de Quarto: \`findings.qmd\` (resultados) y \`stepBystep.qmd\` (métodos). |
+
+## Conocimiento
+
+En \`KNOWLEDGE.md\` están los aprendizajes, problemas resueltos, ideas, consejos y decisiones de este proyecto.
+EOF
+
+write_new KNOWLEDGE.md <<EOF
+# Knowledge — $name
+
+Conocimiento guardado de este proyecto. Hay cinco secciones y solo se agregan entradas. Para ver el conjunto de los proyectos, consulta [[Learnings]], [[Problems solved]], [[Ideas]], [[Tips]] y [[Decisions]].
+
+## Learnings
+
+## Problems solved
+
+## Ideas
+
+## Tips
+
+## Decisions
+EOF
+
+write_new info/TODO.md <<EOF
+# Lista de tareas — $name
+
+Tareas más pequeñas que el **Next step** de \`projects.md\` y que no son ideas guardadas en \`KNOWLEDGE.md\`. Una tarea por viñeta, con la fecha en que se agregó; al terminarla, pásala a «Hechas» con la fecha de cierre y el commit que la cerró.
+
+## Pendientes
+
+## Hechas
+EOF
+
+else
+
 if [ "$lang" = r ]; then scripts_note="R scripts and helper code."; else scripts_note="Python scripts and helper code."; fi
 write_new README.md <<EOF
 # $name
@@ -140,6 +197,8 @@ Tasks smaller than the tracker's **Next step** in \`projects.md\` that are not c
 ## Done
 EOF
 
+fi
+
 write_new LICENSE <<EOF
 MIT License
 
@@ -184,6 +243,12 @@ EOF
 else
   engine="jupyter: python3"
 fi
+if [ "$doc_lang" = es ]; then
+  engine="lang: es"$'\n'"$engine"
+  pdf_note="Para generar PDF (requiere una instalación de TeX; xelatex maneja Unicode):"
+else
+  pdf_note="For PDF output (needs a TeX install; xelatex handles Unicode):"
+fi
 
 qmd_header() { # qmd_header TITLE
   cat <<EOF
@@ -198,13 +263,54 @@ format:
     toc: true
     number-sections: true
     embed-resources: true
-  # For PDF output (needs a TeX install; xelatex handles Unicode):
+  # $pdf_note
   # pdf:
   #   pdf-engine: xelatex
   #   number-sections: true
 ---
 EOF
 }
+
+if [ "$doc_lang" = es ]; then
+
+write_new reports/findings.qmd < <(qmd_header Resultados; cat <<EOF
+
+<!--
+findings.qmd es el REGISTRO de resultados del proyecto: qué produjo el análisis
+y qué se concluye de ello (los métodos van en stepBystep.qmd). Crece por
+secciones numeradas; las posteriores llevan fecha. Para saber cómo llenarlo,
+consulta references/findings-qmd-guide.es.md en la skill start-project.
+-->
+
+Este documento registra los resultados de $name. Los métodos se describen en \`stepBystep.qmd\`; aquí se registra qué produjo el análisis y qué se concluye de ello.
+
+# 1. <Primer resultado>
+EOF
+)
+
+write_new reports/stepBystep.qmd < <(qmd_header "Paso a paso"; cat <<'EOF'
+
+<!--
+stepBystep.qmd es el documento de MÉTODOS del proyecto: cómo funciona el flujo
+de análisis y por qué se diseñó así, con el registro de un manuscrito y con
+citas que respaldan las decisiones (los resultados van en findings.qmd). Para
+saber cómo llenarlo, consulta references/stepbystep-qmd-guide.es.md en la
+skill start-project.
+-->
+
+# Antecedentes y decisiones de diseño
+
+# Descripción general del flujo de análisis
+
+# Métodos
+
+# Disponibilidad de software y datos
+
+# Referencias
+EOF
+)
+
+else
 
 write_new reports/findings.qmd < <(qmd_header Findings; cat <<EOF
 
@@ -242,7 +348,11 @@ references/stepbystep-qmd-guide.md for how to fill it.
 EOF
 )
 
-write_new reports/references.bib < <(printf '%% BibTeX entries cited in this project'"'"'s reports.\n')
+fi
+
+bib_note="BibTeX entries cited in this project's reports."
+if [ "$doc_lang" = es ]; then bib_note="Entradas de BibTeX citadas en los informes de este proyecto."; fi
+write_new reports/references.bib < <(printf '%% %s\n' "$bib_note")
 
 # .gitignore: fresh file for a new repository; a marked, append-only block
 # listing only what this run created when the folder was already a repository.
@@ -307,6 +417,11 @@ tracker_insert() {
   esac
   local lead=""
   case "$at" in *+sep) at="${at%+sep}"; lead=$'\n---\n' ;; esac
+  local left="initialised project skeleton." next="Define the first analysis goal."
+  if [ "$doc_lang" = es ]; then
+    left="estructura inicial del proyecto creada."
+    next="Definir el primer objetivo de análisis."
+  fi
   tmp="$(mktemp "$vault/.projects.XXXXXX")" || { echo "tracker not-created write-failed"; return; }
   {
     head -n "$at" "$f"
@@ -318,8 +433,8 @@ tracker_insert() {
     printf -- '- **Deadline:** —\n'
     printf -- '- **Stakeholders:** %s\n' "$stakeholders"
     printf -- '- **Tags:** %s\n' "$tags"
-    printf -- '- **Where I left off:** %s: initialised project skeleton.\n' "$today"
-    printf -- '- **Next step:** Define the first analysis goal.\n'
+    printf -- '- **Where I left off:** %s: %s\n' "$today" "$left"
+    printf -- '- **Next step:** %s\n' "$next"
     printf -- '- **Links:** %s\n' "$link"
     printf -- '- **Notes:** —\n\n---\n'
     tail -n +"$((at + 1))" "$f"

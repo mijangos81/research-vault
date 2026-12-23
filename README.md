@@ -27,6 +27,8 @@ The plugin follows three rules:
 
 You choose where the vault lives and can read or edit its notes in any text editor. Obsidian is optional if you want to explore the links and tags as a graph.
 
+The plugin works in English and Spanish. You choose the language when you set up the vault, and you can change it later. File and field names are the same in both.
+
 ## Install
 
 In Claude Code:
@@ -36,7 +38,7 @@ In Claude Code:
 /plugin install research-vault@research-vault
 ```
 
-Then start a new session and say "set up research-vault". The setup-vault skill asks where to create the vault (default `~/research-vault`). A hook runs when a session starts to tell Claude where the vault is and when to offer to save notes. Setup leaves your existing Claude Code configuration unchanged.
+Then start a new session and say "set up research-vault". The setup-vault skill asks for the language and where to create the vault (default `~/research-vault`). A hook runs when a session starts to tell Claude where the vault is and when to offer to save notes. Another hook lets Claude read the plugin's own skill files without asking you each time; it approves nothing else. Setup leaves your existing Claude Code configuration unchanged.
 
 ## A day with it
 

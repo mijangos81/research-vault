@@ -58,6 +58,17 @@ test_marker_for_other_cwd_untouched() {
   assert_file "$(marker_for /w/other)" "other marker kept"
 }
 
+test_spanish_rules_and_reminder() {
+  mkdir -p "$SANDBOX/vault"; "$RVC" set vault_path "$SANDBOX/vault"; "$RVC" set language es
+  plant_marker /w/proj
+  local out
+  out="$(start_session /w/proj)"
+  assert_contains "$out" "research-vault: language: es" "language announced"
+  assert_contains "$out" "Reglas de research-vault para esta sesión:" "Spanish rules"
+  assert_not_contains "$out" "research-vault rules for this session:" "English rules left out"
+  assert_contains "$out" "¿Capturar? (A/P/I/C/D/omitir)" "Spanish reminder offer"
+}
+
 test_empty_stdin_exit0() {
   local err
   err="$(printf '' | "$HOOK" 2>&1 >/dev/null)"; local rc=$?

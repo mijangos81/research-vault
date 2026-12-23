@@ -55,3 +55,17 @@ test('dashboard loads parser.js', () => {
   assert.match(html, /<script src="parser\.js"><\/script>/);
   assert.doesNotMatch(html, /function parseMarkdown\(/);
 });
+
+test('dashboard text has the same keys in both languages', () => {
+  const html = fs.readFileSync(path.join(VAULT, 'projects-dashboard.html'), 'utf8');
+  const TEXT = new Function(html.match(/const TEXT = \{[\s\S]*?\n\};/)[0] + ' return TEXT;')();
+  const keys = o => Object.entries(o).flatMap(([k, v]) => v && typeof v === 'object' && !Array.isArray(v) ? keys(v).map(s => `${k}.${s}`) : [k]).sort();
+  assert.deepStrictEqual(keys(TEXT.es), keys(TEXT.en));
+  for (const [, key] of html.matchAll(/data-i18n(?:-html)?="([^"]+)"/g)) assert.ok(TEXT.es[key], `no text for ${key}`);
+});
+
+test('deadlineInfo speaks both languages', () => {
+  assert.strictEqual(parser.deadlineInfo('—').text, 'no deadline');
+  assert.strictEqual(parser.deadlineInfo('—', 'es').text, 'sin fecha límite');
+  assert.match(parser.deadlineInfo('2020-01-01', 'es').text, /^VENCIDO HACE \d+ D$/);
+});

@@ -1,9 +1,11 @@
 ---
 name: log-activity
-description: Append one time-stamped line to today's activity log in the research-vault (activity/YYYY-MM-DD.md), grouped by project. Use when the user says "log this", "log what I did", "/log <text>", or answers a log offer, and when the session rules say to offer a log (after a visible milestone such as a merge, a sent report, a finished run or a meeting; after a long multi-step action; at the end of a session). Accepts work done in Claude Code and offline work (meetings, reading, fieldwork).
+description: Append one time-stamped line to today's activity log in the research-vault (activity/YYYY-MM-DD.md), grouped by project. Use when the user says "log this", "log what I did", "/log <text>", or answers a log offer, and when the session rules say to offer a log (after a visible milestone such as a merge, a sent report, a finished run or a meeting; after a long multi-step action; at the end of a session). Accepts work done in Claude Code and offline work (meetings, reading, fieldwork). Also use for the Spanish requests "registra esto", "anota lo que hice".
 ---
 
 # log-activity
+
+**Language:** if the session context says `research-vault: language: es`, or the user writes in Spanish, read `SKILL.es.md` in this folder and follow it instead of the rest of this file.
 
 Records what was done, one line per meaningful unit of work, in one Markdown file per day. The vault path is in the session context ("research-vault: vault at …"); if it is missing, run `rv-config get vault_path` from the plugin's `scripts/` folder (two folders above this skill's base directory). If no vault is configured, offer the setup-vault skill and stop.
 

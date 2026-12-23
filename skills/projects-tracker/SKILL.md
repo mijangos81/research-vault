@@ -1,9 +1,11 @@
 ---
 name: projects-tracker
-description: Strict formatting rules for editing the research-vault project tracker (projects.md at the vault root), which both people and the HTML dashboard read. Use whenever adding, updating, pausing, completing or deleting a project or quick task, when a field (Status, Progress, Deadline, Stakeholders, Tags, Where I left off, Next step) changes, and when the session rules say to offer a tracker update at a milestone or at the end of a session.
+description: Strict formatting rules for editing the research-vault project tracker (projects.md at the vault root), which both people and the HTML dashboard read. Use whenever adding, updating, pausing, completing or deleting a project or quick task, when a field (Status, Progress, Deadline, Stakeholders, Tags, Where I left off, Next step) changes, and when the session rules say to offer a tracker update at a milestone or at the end of a session. Also use for the Spanish requests "actualiza el proyecto", "actualiza dónde me quedé".
 ---
 
 # projects-tracker
+
+**Language:** if the session context says `research-vault: language: es`, or the user writes in Spanish, read `SKILL.es.md` in this folder and follow it instead of the rest of this file.
 
 `projects.md` lives at the vault root. The vault path is in the session context ("research-vault: vault at …"); if it is missing, run `rv-config get vault_path` from the plugin's `scripts/` folder (two folders above this skill's base directory).
 

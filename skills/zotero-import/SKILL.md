@@ -1,9 +1,11 @@
 ---
 name: zotero-import
-description: Verify and import scientific references into the user's Zotero library from pasted citations or DOIs. Takes authoritative metadata from CrossRef and OpenAlex, requires both sources to agree on the DOI and doi.org to resolve it before anything is written, checks for duplicates in the library, and reports each reference as imported, already-present, ambiguous or not-found. Use when the user pastes one or more citations and asks to add them to Zotero, the reference library or a .bib file ("add these refs to Zotero", "import this citation").
+description: Verify and import scientific references into the user's Zotero library from pasted citations or DOIs. Takes authoritative metadata from CrossRef and OpenAlex, requires both sources to agree on the DOI and doi.org to resolve it before anything is written, checks for duplicates in the library, and reports each reference as imported, already-present, ambiguous or not-found. Use when the user pastes one or more citations and asks to add them to Zotero, the reference library or a .bib file ("add these refs to Zotero", "import this citation"). Also use for the Spanish requests "agrega estas referencias a Zotero", "importa esta cita".
 ---
 
 # zotero-import
+
+**Language:** if the session context says `research-vault: language: es`, or the user writes in Spanish, read `SKILL.es.md` in this folder and follow it instead of the rest of this file.
 
 Adds references to Zotero in a way that cannot invent a DOI or pick the wrong paper silently. The work is done by a bundled script, one call per reference; do not reimplement its steps inline, because quoting bugs in ad-hoc shell commands have corrupted BibTeX before (`\textit` turned into a tab).
 

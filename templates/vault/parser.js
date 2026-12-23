@@ -77,18 +77,24 @@ function parseMarkdown(text) {
   }).filter(p => p.title && !p.title.startsWith('<!--'));
 }
 
-function deadlineInfo(deadline) {
-  if (!deadline || deadline === '—' || deadline === '-') return { text: 'no deadline', class: '' };
+const DEADLINE_TEXT = {
+  en: { none: 'no deadline', overdue: n => `OVERDUE ${n}d`, today: 'DUE TODAY', left: n => `${n}d left`, locale: 'en-AU' },
+  es: { none: 'sin fecha límite', overdue: n => `VENCIDO HACE ${n} D`, today: 'VENCE HOY', left: n => n === 1 ? 'queda 1 d' : `quedan ${n} d`, locale: 'es' },
+};
+
+function deadlineInfo(deadline, lang = 'en') {
+  const t = DEADLINE_TEXT[lang] || DEADLINE_TEXT.en;
+  if (!deadline || deadline === '—' || deadline === '-') return { text: t.none, class: '' };
   const d = new Date(deadline);
   if (isNaN(d)) return { text: deadline, class: '' };
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const diff = Math.round((d - today) / (1000 * 60 * 60 * 24));
-  if (diff < 0) return { text: `OVERDUE ${Math.abs(diff)}d`, class: 'overdue' };
-  if (diff === 0) return { text: 'DUE TODAY', class: 'urgent' };
-  if (diff <= 7) return { text: `${diff}d left`, class: 'urgent' };
-  if (diff <= 30) return { text: `${diff}d left`, class: 'soon' };
-  return { text: d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }), class: '' };
+  if (diff < 0) return { text: t.overdue(Math.abs(diff)), class: 'overdue' };
+  if (diff === 0) return { text: t.today, class: 'urgent' };
+  if (diff <= 7) return { text: t.left(diff), class: 'urgent' };
+  if (diff <= 30) return { text: t.left(diff), class: 'soon' };
+  return { text: d.toLocaleDateString(t.locale, { day: 'numeric', month: 'short', year: 'numeric' }), class: '' };
 }
 
 function progressColor(pct) {

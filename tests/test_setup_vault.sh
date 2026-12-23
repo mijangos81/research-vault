@@ -63,6 +63,43 @@ test_refuses_inside_plugin_exit2() {
   assert_no_file "$RV_ROOT/vault-inside" "nothing created inside plugin"
 }
 
+test_language_defaults_to_english() {
+  "$SETUP" "$SANDBOX/vault" >/dev/null
+  assert_eq en "$("$RVC" get language)" "default language"
+  assert_contains "$(cat "$SANDBOX/vault/projects-dashboard.html")" '<html lang="en">' "dashboard in English"
+}
+
+test_spanish_vault() {
+  "$SETUP" "$SANDBOX/vault" --language es >/dev/null
+  assert_vault "$SANDBOX/vault"
+  assert_eq es "$("$RVC" get language)" "language stored"
+  assert_contains "$(cat "$SANDBOX/vault/Learnings.md")" "Aprendizajes de todos los proyectos" "Spanish hub"
+  assert_contains "$(cat "$SANDBOX/vault/projects-dashboard.html")" '<html lang="es">' "dashboard in Spanish"
+  "$SETUP" "$SANDBOX/vault" >/dev/null
+  assert_eq es "$("$RVC" get language)" "refresh keeps the language"
+  assert_contains "$(cat "$SANDBOX/vault/projects-dashboard.html")" '<html lang="es">' "refresh keeps the dashboard in Spanish"
+}
+
+test_language_switch_keeps_user_content() {
+  "$SETUP" "$SANDBOX/vault" >/dev/null
+  printf 'Keep me.\n' >> "$SANDBOX/vault/Ideas.md"
+  "$SETUP" "$SANDBOX/vault" --language es >/dev/null
+  assert_contains "$(cat "$SANDBOX/vault/Ideas.md")" "Keep me." "user entry kept"
+  assert_contains "$(cat "$SANDBOX/vault/projects-dashboard.html")" '<html lang="es">' "dashboard switched"
+}
+
+test_unknown_language_exit2() {
+  "$SETUP" "$SANDBOX/vault" --language fr >/dev/null 2>&1
+  assert_eq 2 "$?" "unknown language refused"
+  assert_no_file "$SANDBOX/vault" "nothing created"
+}
+
+test_spanish_template_parses() {
+  local n
+  n="$(node -e "const p=require('$RV_ROOT/templates/vault/parser.js');const t=require('fs').readFileSync('$RV_ROOT/templates/vault-es/projects.md','utf8');console.log(p.parseMarkdown(t).length+','+p.parseQuickTasks(t).length)")"
+  assert_eq "0,0" "$n" "empty Spanish template parses to no projects and no tasks"
+}
+
 test_template_parses() {
   local n
   n="$(node -e "const p=require('$RV_ROOT/templates/vault/parser.js');const t=require('fs').readFileSync('$RV_ROOT/templates/vault/projects.md','utf8');console.log(p.parseMarkdown(t).length+','+p.parseQuickTasks(t).length)")"

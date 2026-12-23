@@ -172,4 +172,18 @@ test_input_files_not_ignored() {
   assert_eq 0 "$?" "Quarto render folder is ignored"
 }
 
+test_spanish_project() {
+  local v="$SANDBOX/vault" d="$SANDBOX/river-ne" out
+  "$RV_ROOT/scripts/setup-vault.sh" "$v" --language es >/dev/null
+  mkdir -p "$d"
+  out="$(cd "$d" && "$RV_ROOT/scripts/new-project.sh" --lang python --objective "Estimar Ne.")"
+  assert_contains "$out" "tracker created" "tracker entry"
+  assert_contains "$(cat "$d/README.md")" "## Estructura" "Spanish README"
+  assert_contains "$(cat "$d/KNOWLEDGE.md")" "## Problems solved" "canonical headings"
+  assert_contains "$(cat "$d/info/TODO.md")" "## Pendientes" "Spanish to-do list"
+  assert_contains "$(cat "$d/reports/findings.qmd")" "lang: es" "Quarto language"
+  assert_contains "$(cat "$d/reports/stepBystep.qmd")" "# Métodos" "Spanish methods stub"
+  assert_contains "$(cat "$v/projects.md")" "- **Next step:** Definir el primer objetivo de análisis." "Spanish tracker text, canonical field"
+}
+
 run_tests

@@ -1,9 +1,11 @@
 ---
 name: capture-knowledge
-description: Capture one Learning, Problem solved, Idea, Tip or Decision into the current project's KNOWLEDGE.md and the matching hub file in the research-vault (Learnings.md, Problems solved.md, Ideas.md, Tips.md, Decisions.md). Use when the user says "capture this", "save this as a learning / idea / tip / decision", "note this fix", or answers a capture offer, and when the session rules say to offer a capture (after a non-trivial fix, an interpretable analysis result, a sent reply, a deliberate methodological choice, or the end of a session).
+description: Capture one Learning, Problem solved, Idea, Tip or Decision into the current project's KNOWLEDGE.md and the matching hub file in the research-vault (Learnings.md, Problems solved.md, Ideas.md, Tips.md, Decisions.md). Use when the user says "capture this", "save this as a learning / idea / tip / decision", "note this fix", or answers a capture offer, and when the session rules say to offer a capture (after a non-trivial fix, an interpretable analysis result, a sent reply, a deliberate methodological choice, or the end of a session). Also use for the Spanish requests "captura esto", "guarda este aprendizaje / idea / consejo / decisión".
 ---
 
 # capture-knowledge
+
+**Language:** if the session context says `research-vault: language: es`, or the user writes in Spanish, read `SKILL.es.md` in this folder and follow it instead of the rest of this file.
 
 Files one knowledge item twice: under its project (`<project root>/KNOWLEDGE.md`) and across all projects by type (a hub file at the vault root). The vault path is in the session context ("research-vault: vault at …"); if it is missing, run `rv-config get vault_path` from the plugin's `scripts/` folder (two folders above this skill's base directory). If no vault is configured, offer the setup-vault skill and stop.
 
